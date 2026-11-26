@@ -1,3 +1,4 @@
+
 package com.ZeRo.service
 
 import com.ZeRo.data.repository.DigitalModelData
@@ -26,6 +27,17 @@ class DigitalModelService(
         )
     }
 
-    fun getDigitalModel(userId: Int): DigitalModelData? =
-        repository.findByUserId(userId)
+    fun getDigitalModel(userId: Int): DigitalModelData? {
+
+        val model = repository.findByUserId(userId)
+            ?: return null
+
+        val signedUrl = SupabaseStorageService.createSignedUrl(
+            model.modelImageUrl
+        )
+
+        return model.copy(
+            modelImageUrl = signedUrl
+        )
+    }
 }
